@@ -43,7 +43,7 @@ A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-fact
 3. **ux-review**: reviews the mockup, and sends it back until nothing would hurt a user.
 4. **human-review**: you look at the spec and the mockup, then approve or send the task back to either.
 5. **plan** and **build**: the plan and the code follow the approved mockup, tests first.
-6. **review**: code, SEO, and UX/UI against the mockup.
+6. **review**: code (`/code-review` with Claude Code, the same kind of review in plain instructions with another agent), SEO, and UX/UI against the mockup.
 7. **pr**: one PR per changed repo.
 
 ## Requirements

@@ -1,15 +1,18 @@
 # Reviews of the code, after the build.
 # Needs the skills seo-audit and web-design-guidelines (skills-lock.json).
+# levels: values of {level}, one per round; the last one is kept for the rounds after.
 # No review names an agent: each runs with the developer's coding agent (run.coding_agent), else claude-code.
 reviews:
   - id: code-review
     command: >-
-      Review the code this branch changes, in every repo of the task, against its base branch.
-      Read the surrounding code, not only the diff. Look for bugs, regressions, security problems,
-      unhandled errors, missing or weakened tests, gaps with the spec, and broken rules of the
-      project's own instructions (AGENTS.md, CLAUDE.md). Check each problem in the code before
-      reporting it, and give its file, its line and a case where it fails. Change no file.
-      Fail on any real problem this branch causes, and list minor remarks without failing
+      If you are Claude Code, run /code-review {level}. With any other coding agent, which does not
+      have that command, review the code this branch changes yourself, in every repo of the task,
+      against its base branch: read the surrounding code, not only the diff, and look for bugs,
+      regressions, security problems, weakened tests, gaps with the spec, and broken rules of
+      the project's own instructions. Check each problem in the code before reporting it, with its
+      file and line. In both cases, change no file, fail on any real problem this branch causes,
+      and list minor remarks without failing
+    levels: [high, medium, low]
   - id: seo-review
     command: >-
       Use the seo-audit skill to review the public pages this branch adds or changes, on the code
