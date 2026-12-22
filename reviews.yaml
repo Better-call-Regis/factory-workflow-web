@@ -1,13 +1,19 @@
 # Reviews of the code, after the build.
 # Needs the skills seo-audit and web-design-guidelines (skills-lock.json).
 # levels: values of {level}, one per round; the last one is kept for the rounds after.
+# No review names an agent: each runs with the developer's coding agent (run.coding_agent), else claude-code.
 reviews:
   - id: code-review
-    agent: claude-code
-    command: /code-review {level}
+    command: >-
+      If you are Claude Code, run /code-review {level}. With any other coding agent, which does not
+      have that command, review the code this branch changes yourself, in every repo of the task,
+      against its base branch: read the surrounding code, not only the diff, and look for bugs,
+      regressions, security problems, weakened tests, gaps with the spec, and broken rules of
+      the project's own instructions. Check each problem in the code before reporting it, with its
+      file and line. In both cases, change no file, fail on any real problem this branch causes,
+      and list minor remarks without failing
     levels: [high, medium, low]
   - id: seo-review
-    agent: claude-code
     command: >-
       Use the seo-audit skill to review the public pages this branch adds or changes, on the code
       and on the pages rendered locally: technical and on-page SEO only. Ask no question: take the
@@ -15,7 +21,6 @@ reviews:
       Change no file. Fail on any SEO problem this branch causes, and list minor remarks without failing.
       Pass if the branch touches no public page. If the skill is not installed, fail and say so
   - id: ux-ui-review
-    agent: claude-code
     command: >-
       Use the web-design-guidelines skill to review the UI files this branch adds or changes.
       Also compare the pages rendered locally with the approved mockup (the mockup folder next to
