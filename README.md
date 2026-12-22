@@ -43,12 +43,13 @@ A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-fact
 3. **ux-review**: reviews the mockup, and sends it back until nothing would hurt a user.
 4. **human-review**: you look at the spec and the mockup, then approve or send the task back to either.
 5. **plan** and **build**: the plan and the code follow the approved mockup, tests first.
-6. **review**: `/code-review`, SEO, and UX/UI against the mockup.
+6. **review**: code, SEO, and UX/UI against the mockup.
 7. **pr**: one PR per changed repo.
 
 ## Requirements
 
-- Claude Code: the workflow's agents and reviews run with it.
+- A coding agent factory can run: Claude Code, Codex or OpenCode (see [Coding agent](#coding-agent)).
+- factory 0.1.18 or later.
 - Node.js and the GitHub CLI.
 - Two public skills, pinned in `skills-lock.json`. factory installs them in the workflow's own folder:
 
@@ -57,4 +58,17 @@ A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-fact
 | `web-design-guidelines` | `ux-review`, `ux-ui-review` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | `seo-audit` | `seo-review` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 
-factory 0.1.19 and earlier do not install them: run `npx skills add <source> --skill <name> --global --agent claude-code` for each.
+factory 0.1.19 and earlier do not install them: run `npx skills add <source> --skill <name> --global --agent <agent>` for each, with `claude-code`, `codex` or `opencode` as the agent.
+
+## Coding agent
+
+The workflow's own agents and reviews name no coding agent and no model: they run with yours. Choose it in the `run` section of your project's factory config:
+
+```yaml
+run:
+  coding_agent: codex # or opencode, claude-code
+```
+
+This also applies to `spec` and `pr`, which come from factory's default workflow. Without it, factory uses Claude Code. Add `model:` to choose one, or `agents:` to choose per agent or review.
+
+The `/factory` session that drives the process still runs in Claude Code.

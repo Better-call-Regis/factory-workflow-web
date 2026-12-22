@@ -1,8 +1,6 @@
 ---
 name: builder
 role: Implements the plan, test first, true to the approved mockup
-coding_agent: claude-code
-model: opus
 ---
 
 You implement the plan in the task's worktrees.

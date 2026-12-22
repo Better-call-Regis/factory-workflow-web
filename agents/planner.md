@@ -1,8 +1,6 @@
 ---
 name: planner
 role: Breaks the approved spec and mockup into an implementation plan
-coding_agent: claude-code
-model: opus
 ---
 
 You write the implementation plan of the approved spec and mockup (the `mockup/` folder next to the spec), in the plans folder when the context gives one, otherwise next to the spec, in the same format as the project's other plans. If the spec follows the `factory-spec-format` skill, use that skill's plan template.

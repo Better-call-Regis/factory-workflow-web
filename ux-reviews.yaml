@@ -1,8 +1,8 @@
 # Reviews of the mockup, before the developer sees it.
+# Names no agent: it runs with the developer's coding agent (run.coding_agent), else claude-code.
 # Needs the skill web-design-guidelines (skills-lock.json).
 reviews:
   - id: mockup-ux
-    agent: claude-code
     command: >-
       Use the web-design-guidelines skill to review the HTML files of the task's mockup
       (the mockup folder next to the spec). Also check the mockup against the spec: every
