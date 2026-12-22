@@ -1,0 +1,24 @@
+# Reviews of the code, after the build.
+# Needs the skills seo-audit and web-design-guidelines (skills-lock.json).
+# levels: values of {level}, one per round; the last one is kept for the rounds after.
+reviews:
+  - id: code-review
+    agent: claude-code
+    command: /code-review {level}
+    levels: [high, medium, low]
+  - id: seo-review
+    agent: claude-code
+    command: >-
+      Use the seo-audit skill to review the public pages this branch adds or changes, on the code
+      and on the pages rendered locally: technical and on-page SEO only. Ask no question: take the
+      context from the spec. Leave out what needs a live site (traffic, rankings, backlinks).
+      Change no file. Fail on any SEO problem this branch causes, and list minor remarks without failing.
+      Pass if the branch touches no public page. If the skill is not installed, fail and say so
+  - id: ux-ui-review
+    agent: claude-code
+    command: >-
+      Use the web-design-guidelines skill to review the UI files this branch adds or changes.
+      Also compare the pages rendered locally with the approved mockup (the mockup folder next to
+      the spec), on mobile and desktop widths. Change no file. Fail on any accessibility or usability
+      problem or unexplained gap with the mockup, and list minor remarks without failing.
+      Pass if the branch touches no UI. If the skill is not installed, fail and say so

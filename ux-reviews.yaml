@@ -1,0 +1,12 @@
+# Reviews of the mockup, before the developer sees it.
+# Needs the skill web-design-guidelines (skills-lock.json).
+reviews:
+  - id: mockup-ux
+    agent: claude-code
+    command: >-
+      Use the web-design-guidelines skill to review the HTML files of the task's mockup
+      (the mockup folder next to the spec). Also check the mockup against the spec: every
+      screen, state and user journey is there, and each main action is easy to find.
+      Judge the design, not the production quality of the mockup's code.
+      Change no file. Fail on any problem that would hurt a user, and list minor remarks without failing.
+      If the skill is not installed, fail and say so

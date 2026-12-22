@@ -1,0 +1,21 @@
+# Web development process: the mockup is reviewed and approved before any code.
+steps:
+  - id: spec
+    agent: spec
+  - id: mockup
+    agent: mockup
+  - id: ux-review
+    reviews: ux-reviews.yaml # reviews of the mockup
+    on_fail: mockup
+  - id: human-review
+    human: feedback # approve, or send back to one of these steps
+    goto: [mockup, spec]
+  - id: plan
+    agent: planner
+  - id: build
+    agent: builder
+  - id: review
+    reviews: reviews.yaml # reviews of the code
+    on_fail: build
+  - id: pr
+    agent: pr # one PR per changed repo
