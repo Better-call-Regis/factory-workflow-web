@@ -1,22 +1,22 @@
 # Web workflow
 
-A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-factory) workflow for web development. You approve an HTML mockup before any code is written; the code then goes through a code review, an SEO review and a UX/UI review, and ends in a pull request.
+A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-factory) workflow for web development. You approve an HTML mockup, a UX review then checks it, and only after that is any code written; the code goes through a code review, an SEO review and a UX/UI review, and ends in a pull request.
 
 ```
-┌───────────────────────────────────────┐◄─────┐
-│ spec          agent spec              │      │
-└───────────────────┬───────────────────┘      │
-                    ▼                          │
-┌───────────────────────────────────────┐◄──┐  │
+┌───────────────────────────────────────┐◄──┐
+│ spec          agent spec              │   │
+└───────────────────┬───────────────────┘   │
+                    ▼                       │
+┌───────────────────────────────────────┐◄──┼──┐
 │ mockup        agent mockup            │   │  │
 └───────────────────┬───────────────────┘   │  │
                     ▼                       │  │
 ┌───────────────────────────────────────┐   │  │
-│ ux-review     reviews ux-reviews.yaml ├───┤  │  on fail → mockup
-└───────────────────┬───────────────────┘   │  │
-                    ▼                       │  │
-┌───────────────────────────────────────┐   │  │
-│ human-review  human feedback          ├───┴──┘  goto → mockup, spec
+│ human-review  human feedback          ├───┴──┤  goto → mockup, spec
+└───────────────────┬───────────────────┘      │
+                    ▼                          │
+┌───────────────────────────────────────┐      │
+│ ux-review     reviews ux-reviews.yaml ├──────┘  on fail → mockup
 └───────────────────┬───────────────────┘
                     ▼
 ┌───────────────────────────────────────┐
@@ -40,9 +40,9 @@ A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-fact
 
 1. **spec**: the spec of your request, in your project's format.
 2. **mockup**: static HTML pages next to the spec, to open in a browser.
-3. **ux-review**: reviews the mockup, and sends it back until nothing would hurt a user.
-4. **human-review**: you look at the spec and the mockup, then approve or send the task back to either.
-5. **plan** and **build**: the plan and the code follow the approved mockup, tests first.
+3. **human-review**: you look at the spec and the mockup, then approve or send the task back to either. No review ran yet: the mockup may still have mobile or accessibility flaws.
+4. **ux-review**: reviews the mockup you approved. If something would hurt a user, the mockup is fixed and comes back to you for approval.
+5. **plan** and **build**: the plan and the code follow the approved and reviewed mockup, tests first.
 6. **review**: code (`/code-review` with Claude Code, the same kind of review in plain instructions with another agent), SEO, and UX/UI against the mockup.
 7. **pr**: one PR per changed repo.
 
