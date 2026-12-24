@@ -1,15 +1,15 @@
-# Web development process: the mockup is reviewed and approved before any code.
+# Web development process: you approve the mockup, then it is reviewed, before any code.
 steps:
   - id: spec
     agent: spec
   - id: mockup
     agent: mockup
-  - id: ux-review
-    reviews: ux-reviews.yaml # reviews of the mockup
-    on_fail: mockup
   - id: human-review
     human: feedback # approve, or send back to one of these steps
     goto: [mockup, spec]
+  - id: ux-review
+    reviews: ux-reviews.yaml # reviews of the approved mockup; once fixed, you approve it again
+    on_fail: mockup
   - id: plan
     agent: planner
   - id: build
